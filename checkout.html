@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الطلب - المشاوي المميزة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+        * { font-family: 'Cairo', sans-serif; }
+        .dark { background-color: #1a1a1a; color: #fff; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">🍖</span>
+                    <h1 class="text-2xl font-bold text-amber-600 dark:text-amber-400">المشاوي المميزة</h1>
+                </div>
+                <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-amber-600 transition">
+                    <i class="fas fa-arrow-right"></i> العودة للقائمة
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-24">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-4xl font-bold text-center mb-8 text-gray-800 dark:text-white">
+                🛒 إتمام الطلب
+            </h1>
+
+            <div class="grid md:grid-cols-2 gap-8">
+
+                <!-- Order Summary -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-800 dark:text-white">
+                        📋 ملخص الطلب
+                    </h2>
+
+                    <div id="orderItems" class="space-y-4 mb-6">
+                        <!-- سيتم ملؤها ديناميكياً -->
+                    </div>
+
+                    <div class="border-t pt-4 space-y-2">
+                        <div class="flex justify-between text-lg">
+                            <span class="text-gray-600 dark:text-gray-300">الإجمالي:</span>
+                            <span id="subtotal" class="font-bold text-amber-600">0 د.أ</span>
+                        </div>
+                        <div class="flex justify-between text-lg">
+                            <span class="text-gray-600 dark:text-gray-300">رسوم التوصيل:</span>
+                            <span id="deliveryFee" class="font-bold text-amber-600">2 د.أ</span>
+                        </div>
+                        <div class="flex justify-between text-2xl font-bold border-t pt-2">
+                            <span>المجموع النهائي:</span>
+                            <span id="total" class="text-amber-600">0 د.أ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Form -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-800 dark:text-white">
+                        📝 معلومات العميل
+                    </h2>
+
+                    <form id="orderForm" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 font-bold mb-2">
+                                الاسم الكامل *
+                            </label>
+                            <input type="text" id="customerName" required
+                                   class="w-full px-4 py-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600 text-black dark:text-white focus:ring-2 focus:ring-amber-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 font-bold mb-2">
+                                رقم الهاتف *
+                            </label>
+                            <input type="tel" id="customerPhone" required pattern="07[789]\d{7}"
+                                   placeholder="مثال: 0790000000"
+                                   class="w-full px-4 py-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600 text-black dark:text-white focus:ring-2 focus:ring-amber-500">
+                            <p class="text-sm text-gray-500 mt-1">يجب أن يبدأ بـ 077، 078، أو 079</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 font-bold mb-2">
+                                العنوان *
+                            </label>
+                            <textarea id="customerAddress" required rows="3"
+                                      class="w-full px-4 py-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600 text-black dark:text-white focus:ring-2 focus:ring-amber-500"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 font-bold mb-2">
+                                ملاحظات إضافية
+                            </label>
+                            <textarea id="orderNotes" rows="2"
+                                      placeholder="أي ملاحظات خاصة..."
+                                      class="w-full px-4 py-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600 text-black dark:text-white focus:ring-2 focus:ring-amber-500"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 font-bold mb-2">
+                                طريقة الدفع
+                            </label>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="cash" checked
+                                           class="w-5 h-5 text-amber-600">
+                                    <span>💵 دفع عند الاستلام</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="card"
+                                           class="w-5 h-5 text-amber-600">
+                                    <span>💳 بطاقة ائتمانية</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" 
+                                class="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white py-4 rounded-lg font-bold text-lg hover:from-amber-600 hover:to-orange-600 transition shadow-lg">
+                            ✅ تأكيد الطلب
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-md mx-4 text-center">
+            <div class="text-6xl mb-4">✅</div>
+            <h2 class="text-2xl font-bold mb-4 text-gray-800 dark:text-white">
+                تم إرسال الطلب بنجاح!
+            </h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-6">
+                سيتم التواصل معك خلال 30 دقيقة لتأكيد الطلب
+            </p>
+            <button onclick="window.location.href='index.html'" 
+                    class="bg-amber-500 text-white px-8 py-3 rounded-lg font-bold hover:bg-amber-600 transition">
+                حسناً
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center">
+            <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-amber-500 mx-auto mb-4"></div>
+            <p class="text-xl font-bold text-gray-800 dark:text-white">جاري إرسال الطلب...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>
